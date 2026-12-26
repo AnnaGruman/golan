@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="מסלול זוגי רגוע מעל הכנרת, עם כל הנקודות על המפה">
+<meta property="og:title" content="24 שעות בגולן">
+<meta property="og:description" content="מסלול זוגי רגוע מעל הכנרת, עם כל הנקודות על המפה">
+<meta name="theme-color" content="#FAF5EE">
+<title>24 שעות בגולן</title>
+<style>
+@font-face{font-family:"Fredoka";src:url("fonts/Fredoka.ttf");font-weight:700;}
+@font-face{font-family:"Playpen";src:url("fonts/Playpen.ttf");font-weight:100 800;}
+
+:root{--cream:#FAF5EE;--sand:#EFE3D3;--clay:#B9805C;--clay-d:#9A6646;--ink:#4A3A2E;--soft:#7C6A5C;--sage:#A9B39A;--sky:#DCE6EA;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--cream);}
+body{font-family:"Playpen","Noto Color Emoji",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.page{width:540px;height:960px;position:relative;overflow:hidden;page-break-after:always;padding:0 40px;}
+.page:last-child{page-break-after:auto;}
+.deco{position:absolute;left:0;right:0;pointer-events:none;}
+.sun{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#F4D9B8 0%,#F6E3CB 55%,rgba(250,245,238,0) 72%);}
+header{position:relative;text-align:center;padding-top:118px;}
+h1{font-family:"Fredoka";font-weight:700;font-size:56px;line-height:1;color:var(--ink);letter-spacing:.5px;}
+.sub{font-family:"Playpen";font-weight:500;font-size:22px;color:var(--clay-d);margin-top:10px;}
+.intro{font-weight:400;font-size:16px;line-height:1.55;color:var(--soft);margin:14px auto 0;max-width:380px;}
+.day{display:flex;align-items:center;gap:12px;margin:28px 0 14px;}
+.day span{font-family:"Fredoka";font-weight:700;font-size:24px;color:var(--clay-d);white-space:nowrap;}
+.day i{flex:1;height:0;border-top:2px dashed #D9C3A9;}
+.stops{position:relative;padding-right:30px;}
+.stops:before{content:"";position:absolute;right:8px;top:10px;bottom:22px;border-right:2px dotted #CDB295;}
+.stop{position:relative;margin-bottom:22px;}
+.p2 .stop{margin-bottom:30px;}
+.mini{position:relative;text-align:center;padding-top:44px;font-family:"Playpen";font-weight:500;font-size:16px;color:var(--clay-d);}
+.stop:before{content:"";position:absolute;right:-29px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--cream);border:3px solid var(--clay);}
+.top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.time{font-family:"Fredoka";font-weight:700;font-size:15px;background:var(--clay);color:#fff;border-radius:20px;padding:3px 11px 2px;direction:ltr;}
+.what{font-family:"Fredoka";font-weight:700;font-size:20px;line-height:1.2;}
+.place{font-weight:500;font-size:16px;color:var(--clay-d);margin-top:3px;}
+.desc{font-weight:400;font-size:14.5px;line-height:1.5;color:var(--soft);margin-top:2px;}
+.btns{margin-top:7px;}
+.btns a.btn{margin-left:8px;}
+a.btn{display:inline-block;text-decoration:none;font-family:"Fredoka";font-weight:700;font-size:13.5px;color:var(--clay-d);background:var(--sand);border:1.5px solid #E0CBB2;border-radius:22px;padding:5px 13px 4px;}
+a.btn.ig{background:#fff;}
+.note{background:#F3EADF;border-radius:18px;padding:13px 16px;margin-top:9px;font-size:14px;line-height:1.55;color:var(--ink);}
+.note b{font-family:"Fredoka";font-weight:700;color:var(--clay-d);font-size:14.5px;display:block;margin-bottom:3px;}
+footer{position:absolute;left:40px;right:40px;bottom:118px;text-align:center;}
+footer .line{font-family:"Playpen";font-weight:500;font-size:17px;line-height:1.5;color:var(--ink);}
+footer a.handle{display:inline-block;margin-top:10px;text-decoration:none;font-family:"Fredoka";font-weight:700;font-size:17px;color:#fff;background:var(--clay);border-radius:24px;padding:7px 18px 6px;direction:ltr;}
+.pg{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-family:"Fredoka";font-weight:700;font-size:11px;letter-spacing:2px;color:#C9B49C;direction:ltr;}
+
+.page{width:100%;max-width:540px;height:auto;margin:0 auto;padding:0 22px;overflow:hidden;}
+.page:first-child{padding-bottom:10px;}
+.p2{padding-bottom:110px;}
+header{padding-top:96px;}
+h1{font-size:clamp(40px,12vw,56px);}
+svg.deco{width:100%;}
+.deco[style*="bottom"]{bottom:0;}
+footer{position:relative;left:auto;right:auto;bottom:auto;margin-top:34px;}
+.pg,.p2>.sun,.p2>svg.deco[style*="top"],.p2>.mini{display:none;}
+.p2 .day{margin-top:6px;}
+.page:first-child>svg.deco[style*="bottom"]{display:none;}
+a.btn{margin-bottom:7px;}
+a.btn:active{background:#E6D3BC;}
+</style>
+</head>
+<body>
+
+<!-- page 1 -->
+<section class="page">
+  <div class="sun" style="top:-30px;left:-30px;"></div>
+  <svg class="deco" preserveAspectRatio="none" style="top:0" width="540" height="110" viewBox="0 0 540 110"><path d="M0 70 Q120 30 250 62 T540 48 V0 H0Z" fill="#E7EEF0"/><path d="M0 88 Q150 58 300 82 T540 72 V0 H0 V88Z" fill="none" stroke="#D4E0E4" stroke-width="2"/></svg>
+  <header>
+    <h1>24 שעות בגולן</h1>
+    <div class="sub">כל הנקודות על המפה</div>
+    <p class="intro">מסלול זוגי רגוע מעל הכנרת, בלי לרוץ.<br>שמרו את זה לטיול הבא 🤍</p>
+  </header>
+
+  <div class="day"><span>יום ראשון</span><i></i></div>
+  <div class="stops">
+    <div class="stop">
+      <div class="top"><span class="time">10:00</span><span class="what">עצירת קפה בדרך</span></div>
+      <div class="place">נדב קינוחים, רמת ישי</div>
+      <div class="desc">מאפים וקפה לפני העלייה לגולן.</div>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=נדב+קינוחים+רמת+ישי">📍 לפתוח במפה</a></div>
+    </div>
+    <div class="stop">
+      <div class="top"><span class="time">11:00</span><span class="what">מסלול טיול</span></div>
+      <div class="place">גן לאומי סוסיתא</div>
+      <div class="desc">הליכה ותצפית מעל הכנרת, עתיקות ונוף פתוח.</div>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=גן+לאומי+סוסיתא">📍 לפתוח במפה</a></div>
+    </div>
+    <div class="stop">
+      <div class="top"><span class="time">13:30</span><span class="what">הגעה לצימר</span></div>
+      <div class="place">דאסי רמות, מושב רמות</div>
+      <div class="desc">לינה: DASI Suites, בריכה מחוממת, האט טאב, קמין, נוף לכנרת.</div>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=DASI+Suites+Ramot">📍 לפתוח במפה</a><a class="btn ig" target="_blank" rel="noopener" href="https://www.instagram.com/dasi_suites/">DASI Suites באינסטגרם</a></div>
+    </div>
+    <div class="stop">
+      <div class="top"><span class="time">19:30</span><span class="what">ארוחת ערב</span></div>
+      <div class="place">מושבוץ, רמות</div>
+      <div class="desc">בשרים ויין, כמה דקות מהצימר.</div>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=מושבוצ+רמות">📍 לפתוח במפה</a></div>
+    </div>
+  </div>
+  <svg class="deco" preserveAspectRatio="none" style="bottom:0" width="540" height="80" viewBox="0 0 540 80"><path d="M0 50 Q110 20 230 44 T540 34 V80 H0Z" fill="#E4E8DC"/><path d="M0 64 Q160 40 320 60 T540 56 V80 H0Z" fill="#D6DDCB"/></svg>
+  <div class="pg">1 / 2</div>
+</section>
+
+<!-- page 2 -->
+<section class="page p2">
+  <div class="sun" style="top:-40px;right:-40px;"></div>
+  <svg class="deco" preserveAspectRatio="none" style="top:0" width="540" height="90" viewBox="0 0 540 90"><path d="M0 50 Q140 20 280 46 T540 38 V0 H0Z" fill="#E7EEF0"/></svg>
+  <div class="mini">24 שעות בגולן 🤍</div>
+  <div class="day"><span>יום שני</span><i></i></div>
+  <div class="stops">
+    <div class="stop">
+      <div class="top"><span class="time">08:00</span><span class="what">בוקר רגוע בצימר</span></div>
+      <div class="desc">קפה, בריכה חמה, לא ממהרים לשום מקום.</div>
+    </div>
+    <div class="stop">
+      <div class="top"><span class="time">10:30</span><span class="what">מסלול ותצפית</span></div>
+      <div class="place">רמות</div>
+      <div class="desc">חונים לפני השער שכתוב עליו "אין כניסה", לא נכנסים עם הרכב.<br>משם הליכה רגלית דרך שדות חקלאיים עד התצפית, ספסל מול הנוף מעל העמק.</div>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/GKUWS8CvwwUAbuG19">🚗 החניה במפה</a><a class="btn" target="_blank" rel="noopener" href="https://goo.gl/maps/jY7pRVG18sZknB998?g_st=ac">📍 נקודת התצפית במפה</a></div>
+      <div class="note"><b>שימו לב 🤍</b>זה שטח חקלאי של אנשים שעובדים בו, אז בבקשה: הולכים רק בשביל, לא דורכים על גידולים, לא משאירים לכלוך, ולוקחים הכול איתכם חזרה. ככה המקום נשאר יפה לכולם 🤍</div>
+    </div>
+    <div class="stop">
+      <div class="top"><span class="time">11:30</span><span class="what">ארוחת בוקר</span></div>
+      <div class="place">מולאן פטיסרי, גבעת יואב</div>
+      <div class="desc">קפה ומאפים, סיום מתוק.</div>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Mulan+Patisserie+גבעת+יואב">📍 לפתוח במפה</a></div>
+    </div>
+  </div>
+  <footer>
+    <div class="line">עוד מסלולים כאלה בעמק ובצפון אצלי בפרופיל</div>
+    <a class="handle" target="_blank" rel="noopener" href="https://www.instagram.com/anna_gruzman_photography/">@anna_gruzman_photography</a>
+  </footer>
+  <svg class="deco" preserveAspectRatio="none" style="bottom:0" width="540" height="80" viewBox="0 0 540 80"><path d="M0 50 Q110 20 230 44 T540 34 V80 H0Z" fill="#E4E8DC"/><path d="M0 64 Q160 40 320 60 T540 56 V80 H0Z" fill="#D6DDCB"/></svg>
+  <div class="pg">2 / 2</div>
+</section>
+</body>
+</html>
